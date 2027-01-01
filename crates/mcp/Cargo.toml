@@ -1,0 +1,29 @@
+[package]
+name = "veyra-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VEYRA MCP server: JSON-RPC 2.0 over stdio, driving a headless engine session or a running VEYRA app"
+
+[lints]
+workspace = true
+
+[dependencies]
+veyra-engine = { workspace = true }
+veyra-collab-net = { workspace = true }
+veyra-doc = { workspace = true }
+veyra-geom = { workspace = true }
+veyra-render = { workspace = true }
+serde_json = { workspace = true }
+base64 = { workspace = true }
+log = { workspace = true }
+# The challenge sign-in to the open window's agents channel (`Attached::signed_in`) and the
+# `agent_folders` tool, shared by every Craft app.
+craft-automation = { workspace = true }
+craft-control = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+image = { workspace = true }
+# Tests write a sound file to place on the timeline and read the sound of the video exported.
+veyra-format = { workspace = true, features = ["test-support"] }
