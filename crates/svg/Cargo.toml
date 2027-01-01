@@ -1,0 +1,27 @@
+[package]
+name = "veyra-svg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VEYRA SVG export (shapes, gradients, images, strokes, effects as filters, text as outlines) and import (via usvg)"
+
+[lints]
+workspace = true
+
+[dependencies]
+craft-image-codecs = { workspace = true }
+craft-xml = { workspace = true }
+craft-svg = { workspace = true }
+veyra-geom = { workspace = true }
+veyra-color = { workspace = true }
+veyra-doc = { workspace = true }
+veyra-render = { workspace = true }
+veyra-text = { workspace = true }
+veyra-pathops = { workspace = true }
+usvg = { workspace = true }
+base64 = { workspace = true }
+flate2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+veyra-doc = { workspace = true, features = ["test-support"] }
