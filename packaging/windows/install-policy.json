@@ -1,0 +1,168 @@
+{
+  "id": "veyra",
+  "name": "VEYRA",
+  "upgradeCode": "0BFCA10F-7033-4514-A153-B4D72536DF49",
+  "sources": [
+    "veyra.wxs"
+  ],
+  "icon": "assets/app-icon/veyra.ico",
+  "localization": [
+    "veyra.en-us.wxl"
+  ],
+  "extensions": [
+    "UI",
+    "Util"
+  ],
+  "payloads": [
+    "NOTICE",
+    "veyra-cli.exe",
+    "veyra.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\Veyra.Image\\shell\\open\\command",
+      "",
+      "\"[#VeyraExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.figcraft\\OpenWithProgids",
+      "Veyra.Document",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.svg\\OpenWithProgids",
+      "Veyra.Image",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.png\\OpenWithProgids",
+      "Veyra.Image",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.jpg\\OpenWithProgids",
+      "Veyra.Image",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.jpeg\\OpenWithProgids",
+      "Veyra.Image",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Veyra.Sketch\\shell\\open\\command",
+      "",
+      "\"[#VeyraExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.sketch\\OpenWithProgids",
+      "Veyra.Sketch",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Veyra.Design\\shell\\open\\command",
+      "",
+      "\"[#VeyraExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.fig\\OpenWithProgids",
+      "Veyra.Design",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.jam\\OpenWithProgids",
+      "Veyra.Design",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe",
+      "FriendlyAppName",
+      "VEYRA"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\shell\\open\\command",
+      "",
+      "\"[#VeyraExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".veyra",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".figcraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".svg",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".png",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".jpg",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".jpeg",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".sketch",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".fig",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\veyra.exe\\SupportedTypes",
+      ".jam",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\veyra.exe",
+      "",
+      "[#VeyraExe]"
+    ],
+    [
+      "-1",
+      "Software\\VEYRA",
+      "InstallDir",
+      "[INSTALLFOLDER]"
+    ]
+  ],
+  "mode": "dualScope"
+}
