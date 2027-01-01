@@ -15,8 +15,8 @@ Upload the folder's contents to a static file server. The packaged page uses the
 (`apps/veyra-web`). No server-side code or special compression configuration is needed.
 
 The editor runs entirely on the visitor's device. The web build starts with one new document;
-there is no desktop TCP control server, and native file dialogs aren't wired up yet. A browser
-with WebGPU or WebGL2 and WebAssembly SIMD is required (any current browser; Safari 16.4 or later).
+there is no desktop TCP control server. Files open through the browser's file picker and are saved
+as downloads. A browser with WebGPU or WebGL2 and WebAssembly SIMD is required (any current browser; Safari 16.4 or later).
 
 ## File and image formats
 
