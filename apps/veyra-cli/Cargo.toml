@@ -1,0 +1,46 @@
+[package]
+name = "veyra-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "VEYRA command line: info, export, convert, render, scripted commands, MCP server, perf"
+
+[lib]
+name = "veyra_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "veyra-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+veyra-engine = { workspace = true }
+veyra-collab-net = { workspace = true }
+veyra-doc = { workspace = true }
+veyra-render = { workspace = true }
+veyra-text = { workspace = true }
+veyra-svg = { workspace = true }
+veyra-format = { workspace = true }
+veyra-mcp = { workspace = true }
+# `mcp`: the open window through the suite launcher's switch, and the control channel's token.
+craft-control = { workspace = true }
+# The settings folder the app publishes its connection file in.
+craft-settings = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# Synthetic fonts with known characters (the fallback character report).
+veyra-engine = { workspace = true, features = ["test-support"] }
+# Tests write a sound file to place on the timeline and read the sound of the video exported.
+veyra-format = { workspace = true, features = ["test-support"] }
+# The window's side of the challenge sign-in, for a fake window in the live client's tests.
+craft-automation = { workspace = true }
+# 4.6 breaks Bash subcommand completion for hyphenated binary names (clap-rs/clap#6421).
+clap_complete = "~4.5.67"
+clap_mangen = "0.3"
