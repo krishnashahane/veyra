@@ -29,7 +29,6 @@ veyra-svg = { path = "crates/svg" }
 veyra-pdf = { path = "crates/pdf" }
 veyra-vectordrawable = { path = "crates/vectordrawable" }
 veyra-format = { path = "crates/format" }
-veyra-tools = { path = "crates/tools" }
 veyra-collab = { path = "crates/collab" }
 veyra-engine = { path = "crates/engine" }
 veyra-ui-egui = { path = "crates/ui-egui" }
