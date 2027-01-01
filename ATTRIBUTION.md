@@ -11,7 +11,7 @@ MIT. The optional libraries below are for use in documents.
 | Path | Author | Source | Licence | Notes |
 |---|---|---|---|---|
 | `assets/app-icon/` (all files: `veyra.svg`, `veyra-small.svg`, `veyra-*.png`, `veyra.ico`, `hicolor/`) | VEYRA contributors | Original geometry written as SVG, see [`assets/app-icon/README.md`](assets/app-icon/README.md); derived files rendered by `cargo xtask icon` | MIT | VEYRA app icon (a V as a vector path with anchor points) |
-| `docs/images/` (all screenshots and exports: `editor-*.png`, `art-*.png`) | VEYRA contributors | Screenshots of VEYRA showing synthetic demo documents made in VEYRA, and PNG exports of those documents by VEYRA's renderer | MIT | No third-party artwork |
+| `docs/images/` (all screenshots and exports: `editing-the-icon.png`, `art-*.png`) | VEYRA contributors | A screenshot of VEYRA with its own icon open, and PNG exports of the demo documents by VEYRA's renderer | MIT | No third-party artwork |
 | `assets/libraries/` (`ui-kit.json`, `ui-kit.veyra`) | VEYRA contributors | Original work: the built-in UI kit library, made in VEYRA by running the command script `ui-kit.json` with `veyra-cli run` (see [`assets/libraries/README.md`](assets/libraries/README.md)); invented copy, shapes and colours, no images, no embedded fonts, no third-party kit | MIT | Text names Inter (OFL, from craft-fonts or the system); the font itself is not embedded |
 | `examples/*.veyra` | VEYRA contributors | Synthetic demo documents built through VEYRA's command API; invented copy, shapes and vectors drawn from scratch, no images or embedded fonts | MIT | Text uses Inter (OFL, from craft-fonts or the system); no third-party artwork |
 
