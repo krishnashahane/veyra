@@ -1,0 +1,14 @@
+# Runs veyra-backup.service every night (see that file).
+#   sudo systemctl enable --now veyra-backup.timer
+#   systemctl list-timers veyra-backup.timer
+
+[Unit]
+Description=Nightly backup of veyra-server's data directory
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
