@@ -1,0 +1,57 @@
+{
+  "title": "VEYRA nightly deep-background icons",
+  "author": "VEYRA contributors",
+  "license": "MIT",
+  "inputs": [
+    {
+      "path": "assets/app-icon/veyra-1024.png",
+      "sha256": "17125f22dfa72175a3ac2ac913c9677614ac95ac64298e466b84c7570f814fb0",
+      "purpose": "the padded macOS-grid master; every frame is an area average of it, none is upscaled"
+    }
+  ],
+  "method": {
+    "kind": "generated derivative of the project-owned icon (packaging/nightly-icons.py)",
+    "original_palette": {
+      "ink": "#0b0b0c",
+      "paper": "#efe9dc",
+      "background": "#02da96"
+    },
+    "nightly_background": "#019668",
+    "transform": "Solve each pixel's field contribution from the palette (ink and paper are neutral, the field is saturated; the least-squares weight of the two colour differences), move that contribution to the deeper field and leave ink, paper, shading and alpha exactly as they are. The frames at 1024, 512, 256, 128, 64, 48, 32 and 16 px are premultiplied area averages of the master (the 48 px one is a fractional 21.33:1, not a crop). Windows frames are 32bpp DIBs up to 128 px plus one 256 px PNG; the macOS slots are PNG payloads. No badge, crescent or letter.",
+    "generator_sha256": "9bbc403c35c03e3288da25b602b40dd267606d6dd2ce7fc6b2beffbd84c7127d"
+  },
+  "outputs": {
+    "assets/app-icon/veyra-nightly-1024.png": "6c12e23bc78cdcc09a6f4a63fbed3dbf86a8f44cd759fa53252bfcbc5933c81f",
+    "assets/app-icon/veyra-nightly.png": "72ee7a4a777d7ab08855302add919c5bbeff4082f71158d93572b1b5a26f628f",
+    "assets/app-icon/veyra-nightly-256.png": "ce82352794281f8d3657a6968bb5b55c4d6c23d9dffcbff1cb7c5a02b4e12d9e",
+    "assets/app-icon/veyra-nightly-128.png": "f21d100d5184981a3913f853895a7098f0292d48243f0b82b7fb4f45bd15d46d",
+    "assets/app-icon/veyra-nightly-64.png": "54f3393ca4ade7f0d65b2bbea7c8e1e5c6b329af2ec8cc5e304c902e6a0b7465",
+    "assets/app-icon/veyra-nightly-48.png": "a22aa50bef238ffce6b6f7210e38159055e3e715b9cff7e79b2874a9ff4adb38",
+    "assets/app-icon/veyra-nightly-32.png": "b5a68e55138010bc4e30c941cd44282faca62c728fcd1e961adfeb22aa2cabf3",
+    "assets/app-icon/veyra-nightly-16.png": "ce148b9d604b7447daf02f9bdd58a07627c85585f08ee0faa81b91ade539daee",
+    "assets/app-icon/veyra-nightly.ico": "5d000b2b79b5ba23ec7811e74a4c5d50db516ac615b59bbddbc6a8932b33aa52",
+    "assets/app-icon/veyra-nightly.icns": "6d9e82a52ce1ce0ceb906cbfb423df15cce899ca10111fdf61d6bdd150062821"
+  },
+  "ico_frame_sizes": [
+    16,
+    32,
+    48,
+    64,
+    128,
+    256
+  ],
+  "icns_png_slots": {
+    "icp4": 16,
+    "icp5": 32,
+    "ic11": 32,
+    "icp6": 64,
+    "ic12": 64,
+    "ic07": 128,
+    "ic08": 256,
+    "ic13": 256,
+    "ic09": 512,
+    "ic14": 512,
+    "ic10": 1024
+  },
+  "validation": "Hashes, PNG CRCs, dimensions and both container member lists are checked by packaging/nightly-icon-tests.py."
+}
