@@ -1,0 +1,13 @@
+[package]
+name = "veyra-layout"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VEYRA layout: auto layout (horizontal, vertical, wrap, grid; hug/fill/fixed), constraints, layout grid geometry"
+
+[lints]
+workspace = true
+
+[dependencies]
+veyra-geom = { workspace = true }
+veyra-doc = { workspace = true }
