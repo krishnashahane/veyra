@@ -1,112 +1,140 @@
-<p align="center">
-  <img src="assets/app-icon/hicolor/256x256/apps/app.veyra.editor.png" width="112" height="112" alt="VEYRA icon: a V drawn as a vector path with three anchor points on a green tile">
-</p>
+# VEYRA
 
-<h1 align="center">VEYRA</h1>
+VEYRA is a desktop app for designing user interfaces. You draw screens on a canvas, turn repeated
+parts into components, link the screens into a prototype, and export images or code. It is written in
+Rust for macOS, Windows, Linux and FreeBSD, with a browser build. There is no account.
 
-<p align="center"><b>Design without boundaries.</b><br>
-Interface design, prototyping and collaboration in a fast native app, written in Rust.</p>
+![VEYRA's app icon open in VEYRA, with its path being edited](docs/images/editing-the-icon.png)
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.png">
-    <img src="docs/images/editor-light.png" alt="The VEYRA editor with an example dashboard open: layers on the left, the canvas in the middle and properties on the right">
-  </picture>
-</p>
+*VEYRA's own icon, open for editing. The file is [`assets/app-icon/veyra.svg`](assets/app-icon/veyra.svg).*
 
-> **Status: alpha.** The editor works end to end, but it has not been checked against many real
-> design files, live sessions are a preview, and there are no signed installers yet. See the
-> [roadmap](ROADMAP.md).
+It is alpha software. Keep a copy of anything you can't afford to lose.
 
-## What it does
+## Install
 
-- **Design:** infinite canvas, frames, layers, vector networks, booleans, auto layout with wrap and
-  grid, constraints, gradients, effects, masks, images and video fills.
-- **Systems:** components with variants and properties, styles, variables with modes, libraries.
-- **Type:** mixed styles, OpenType features, variable fonts, right-to-left text.
-- **Prototype:** connections, transitions, variables and conditions, a motion timeline, and export
-  as one HTML file.
-- **Hand off:** measurements, annotations, and code for CSS, React, Vue, SwiftUI, Compose, Flutter
-  and more.
-- **Boards:** sticky notes, connectors, templates, timer and voting.
-- **Work together:** live sessions on your network, privately by invite, or through your own server.
-- **Automate:** every action is a command, shared by the app, the CLI, an MCP server for AI agents
-  and sandboxed WebAssembly plugins.
-
-**Opens:** `.veyra`, `.fig`, `.jam`, `.sketch`, `.xd`, `.penpot` (best effort), SVG, images, and
-files saved by FigCraft. **Exports:** PNG, JPG, WebP, SVG, PDF, MP4, WebM, code and design tokens.
-
-## Run it
-
-You need [Rust](https://rustup.rs) 1.95 or later. On Linux, also install
-`libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev`.
+There are no installers yet, so you build it. You need [Rust](https://rustup.rs) 1.95 or newer.
 
 ```sh
 git clone https://github.com/krishnashahane/veyra
 cd veyra
-cargo run --release -p veyra                                  # the app
-cargo run --release -p veyra -- examples/ridgeline-app.veyra  # with an example open
+cargo run --release -p veyra
 ```
 
-To embed the interface fonts instead of using system ones, clone
-[craft-fonts](https://github.com/storytold/craft-fonts) next to this folder before building.
+The first build takes several minutes and a few gigabytes of disk. `cargo clean` gives the space back.
 
-## Use it
+On Debian or Ubuntu, install these first:
 
-| To | Do this |
+```sh
+sudo apt install libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev
+```
+
+The interface is drawn in Figtree if you clone
+[craft-fonts](https://github.com/storytold/craft-fonts) next to this folder before building, and in a
+fallback font otherwise.
+
+To open one of the example files:
+
+```sh
+cargo run --release -p veyra -- examples/ridgeline-app.veyra
+```
+
+## What works
+
+- Frames, vector editing, boolean shapes, masks, gradients and effects
+- Auto layout (rows, columns, wrap, grid) and constraints
+- Components with variants, shared styles, and variables with modes such as light and dark
+- Prototypes with transitions, variables and conditions, and a timeline for animation
+- Measurements, annotations, and generated CSS, HTML, React, Vue, Tailwind, SwiftUI, Compose and
+  Flutter code
+- Whiteboards with sticky notes and connectors
+- Comments, version history and branches
+
+| | Formats |
 |---|---|
-| Start | Home ▸ New file, or Templates |
-| Draw | `F` frame, `R` rectangle, `O` ellipse, `T` text, `P` pen |
-| Lay out automatically | Select layers, `Shift+A` |
-| Make a component | `Cmd/Ctrl+Alt+K` |
-| Find any action | `Cmd/Ctrl+/` |
-| Share | Share ▸ Local network or Private; Online needs a server in Preferences |
+| Opens | `.veyra`, `.figcraft`, `.fig`, `.jam`, `.sketch`, `.xd`, `.penpot`, SVG, PNG, JPG, WebP |
+| Exports | PNG, JPG, WebP, SVG, PDF, MP4, WebM, `.fig`, `.jam`, `.penpot` |
 
-### Command line
+## What doesn't, yet
+
+- Importing `.fig`, `.sketch`, `.xd` and `.penpot` files is best effort. It has been tested mostly on
+  files made for the tests, not on a large set of real ones, so check the result.
+- Live sessions are a preview. Anyone with a share link has the access that link gives; there are no
+  user accounts or passwords.
+- The canvas is drawn on the CPU, so very large files and heavy blur are slow.
+- There is no spell check.
+- Plugins made for Figma don't run.
+
+[`docs/gaps.md`](docs/gaps.md) has the full list, and [`ROADMAP.md`](ROADMAP.md) the order of work.
+
+## Shortcuts
+
+On Windows and Linux, read <kbd>Cmd</kbd> as <kbd>Ctrl</kbd> and <kbd>Option</kbd> as <kbd>Alt</kbd>.
+
+| Key | |
+|---|---|
+| <kbd>Cmd</kbd> <kbd>K</kbd> | Search every action |
+| <kbd>V</kbd> <kbd>F</kbd> <kbd>R</kbd> <kbd>O</kbd> <kbd>P</kbd> <kbd>T</kbd> | Move, frame, rectangle, ellipse, pen, text |
+| <kbd>Shift</kbd> <kbd>A</kbd> | Put the selection in auto layout |
+| <kbd>Option</kbd> <kbd>Cmd</kbd> <kbd>K</kbd> | Make a component |
+| <kbd>Shift</kbd> <kbd>Cmd</kbd> <kbd>E</kbd> | Export |
+
+## Command line
+
+`veyra-cli` reads, edits and exports files without opening a window.
 
 ```sh
-cargo build --release -p veyra-cli
-veyra-cli info design.veyra
-veyra-cli export design.veyra -o out/ --format svg
-veyra-cli run script.json --out design.veyra
-veyra-cli commands                       # every command id
+cargo install --locked --path apps/veyra-cli
+
+veyra-cli info examples/ridgeline-app.veyra
+veyra-cli export examples/ridgeline-app.veyra -o out/ --format svg
+veyra-cli run edits.json --out result.veyra
 ```
 
-### AI agents (MCP)
+`edits.json` is a list of commands, the same ones the app runs:
+
+```json
+[
+  {"command": "frame.create", "params": {"preset": "iPhone 16", "x": 0, "y": 0}}
+]
+```
+
+`veyra-cli commands` lists them all. See [`docs/cli.md`](docs/cli.md).
+
+It is also an MCP server, for AI tools that support the protocol. It only touches files in the folders
+you name:
 
 ```sh
-veyra-cli mcp --headless --automation-read-root DIR --automation-write-root DIR
+veyra-cli mcp --headless --automation-read-root ~/designs --automation-write-root ~/designs
 ```
 
-Files an agent names must stay inside those folders. Setup: [`docs/mcp.md`](docs/mcp.md).
+See [`docs/mcp.md`](docs/mcp.md).
 
-### Your own collaboration server
+## Working with other people
 
-```sh
-cargo run --release -p veyra-server
-```
+**Share ▸ Local network** gives you a code that people on the same network can join with. To share over
+the internet, run `veyra-server` somewhere and enter its address in Preferences. No server is set by
+default. Whoever runs a server can read the files on it. [`docs/server.md`](docs/server.md) covers
+hosting.
 
-Hosting guide: [`docs/server.md`](docs/server.md).
+## What it connects to
 
-## Privacy
+VEYRA has no telemetry. When it starts, it asks GitHub whether there is a newer release. If you
+installed a plugin from a server, it asks that server for updates every hour. Otherwise it goes online
+only for something you set up or ask for: sharing, an AI provider, a font download.
 
-No account, no telemetry, and no default sharing server: nothing leaves your computer until you
-share or join a file, connect an AI provider, or check for updates. Online sharing is encrypted in
-transit, not end to end, so whoever runs the server can read the files on it.
-
-## Develop
+## Working on the code
 
 ```sh
 cargo test --workspace
-cargo xtask ci          # format, lint, tests, layering and asset checks
+cargo xtask ci
 ```
 
-Start with [`AGENTS.md`](AGENTS.md) (engineering rules) and
-[`docs/architecture.md`](docs/architecture.md). Report vulnerabilities through
-[`SECURITY.md`](SECURITY.md).
+Text layout tests need the craft-fonts folder mentioned above. [`docs/architecture.md`](docs/architecture.md)
+explains how the crates fit together and [`AGENTS.md`](AGENTS.md) has the rules for changes. To report a
+security problem, see [`SECURITY.md`](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE). VEYRA is a modified version of the open-source FigCraft project; its copyright and
-the third-party notices are in [NOTICE](NOTICE), and assets are listed in
-[ATTRIBUTION.md](ATTRIBUTION.md).
+[MIT](LICENSE). VEYRA started from [FigCraft](https://github.com/storytold/figcraft) by the ArtCraft Team,
+and still uses its shared libraries. [`NOTICE`](NOTICE) and [`ATTRIBUTION.md`](ATTRIBUTION.md) list what
+comes from where.
